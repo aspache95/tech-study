@@ -65,7 +65,7 @@ Headings, keys, statuses and tags stay in English, exactly as written below, so 
 - Next: <one line>
 
 ## Level
-<Foundations | Intermediate | Advanced>, by <diagnostic (provisional) | mini exam | full exam | self-reported>, YYYY-MM-DD
+<Foundations | Intermediate | Advanced>, by <diagnostic (provisional) | mini exam | full exam | self-reported>, YYYY-MM-DD. Or just `not assessed`
 
 ## Path
 ### Stage 1: <title> (Foundations)
