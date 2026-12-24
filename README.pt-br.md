@@ -1,0 +1,62 @@
+[English](README.md) · **Português**
+
+# tech-study
+
+Aprenda qualquer tecnologia com um professor de IA que ensina a partir da documentação oficial, te faz perguntas, te corrige, te aplica provas e vai subindo teu nível com o tempo.
+
+## O que você precisa
+
+- [Claude Code](https://code.claude.com) (terminal, VS Code ou app desktop). Outros agentes que leem markdown podem seguir o `AGENTS.md`.
+- Git é opcional. Sem ele, baixa este repositório como ZIP e abre a pasta.
+- Pra ler PDFs (teus livros e algumas referências oficiais), instala o `poppler`: `sudo apt update && sudo apt install poppler-utils` no Ubuntu ou WSL, `brew install poppler` no macOS.
+
+## Começa aqui
+
+1. Clica em **Use this template** > **Create a new repository** e deixa como **Private**: teu perfil e teu progresso ficam aqui. (Ou baixa o ZIP.)
+2. Abre a pasta no Claude Code. Pra conferir se o professor está lá, digita `/` e procura `tech-tutor`.
+3. Fala o que você quer aprender.
+
+Só isso. O professor faz algumas perguntas rápidas, mede teu nível rapidinho, monta tua trilha e já começa a primeira aula, no idioma que você escolher. O Claude Code pode pedir permissão antes de criar arquivos ou rodar comandos: é normal, é só permitir. As mudanças nos arquivos também aparecem na tela enquanto o professor salva teu progresso: pode ignorar e ler a mensagem no final.
+
+## O que falar
+
+| Você fala | O que acontece |
+|---|---|
+| "Quero aprender Docker" | Teste de nível curto e uma trilha montada pra você |
+| "Continua de onde parei" | Retoma exatamente de onde você parou |
+| "Me testa" | Prova curta, ou completa com um desafio que você faz sem IA |
+| "Terminei a prova" | Um papo rápido sobre tua solução, depois a correção guiada com outras formas de resolver |
+| "Revisa meus erros" | Perguntas rápidas sobre o que você errou antes |
+| "Vou parar por hoje" | Salva onde você está |
+
+O progresso é salvo enquanto você estuda, então pode só fechar a janela.
+
+## Como ele ensina
+
+- Toda afirmação é conferida primeiro na **documentação oficial**. Ele te mostra a página e a seção exatas pra você mesmo ler. Depois livros, depois a comunidade.
+- Ele te faz perguntas e te dá uma pista antes da resposta. Se o assunto é novo pra você, ele explica primeiro. Pergunta demais ou de menos? É só falar que ele ajusta. Se você estiver cansado, ele percebe também.
+- Pra cada conceito: o problema que resolve, como funciona, as alternativas, quando não usar e como o pessoal usa hoje.
+- Um passo só conta como concluído quando você consegue aplicar sozinho.
+- As provas são montadas e corrigidas por outro agente, que nunca viu tuas aulas, então medem o que você realmente sabe fazer. Teus erros mudam o jeito como as próximas aulas são dadas.
+
+## Teus livros
+
+Coloca os PDFs dos livros que você tem em `library/`. O professor lê e cita capítulo e página. Essa pasta é ignorada pelo git.
+
+## Bom saber
+
+- O gabarito das provas fica em `.exam-keys/` até a correção. Ele é ignorado pelo git, então existe só na tua máquina, e a prova só vale se você não espiar.
+- Os agentes separados das provas precisam de suporte a subagentes, que o Claude Code tem. Onde não tiver, o professor avisa que a prova vira uma autoavaliação.
+
+## O que tem dentro
+
+| Caminho | O que é |
+|---|---|
+| `.claude/skills/tech-tutor/` | O professor. Edita aqui pra mudar como ele ensina |
+| `CLAUDE.md` | Onde ficam teus dados, e o formato deles |
+| `profile.md` | Você. Criado na primeira conversa |
+| `subjects/` | Um arquivo por assunto: nível, trilha, erros, fontes, diário |
+| `practice/` | Exercícios e provas |
+| `library/` | Teus livros |
+
+Licença MIT.

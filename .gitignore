@@ -1,0 +1,37 @@
+# Books you own stay on your machine
+library/*
+!library/README.md
+*.pdf
+*.epub
+
+# Exam answer keys stay hidden until grading
+.exam-keys/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies from exercises
+node_modules/
+target/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Starter files are handed out on purpose, so keep them
+!practice/**/starter/**/target/
+!practice/**/starter/**/dist/
+!practice/**/starter/**/build/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
