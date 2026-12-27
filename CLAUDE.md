@@ -11,7 +11,7 @@ They complement each other: the skill says what to do and when, this file says w
 
 ## Required skill
 
-All teaching behavior comes from the `tech-tutor` skill in `.claude/skills/tech-tutor/SKILL.md`. Load it at the start of every session with the learner, whatever they ask for. If it cannot be found, tell the learner that file is missing and stop.
+All teaching behavior comes from the `tech-tutor` skill in `.claude/skills/tech-tutor/SKILL.md`. Load it before your first reply in every session with the learner, whatever they say, including a bare greeting ("hi", "oi") with no request in it. The only sessions without it are those about maintaining this repository itself, such as editing the skill, this file or the README. If it cannot be found, tell the learner that file is missing and stop.
 
 This section is for the tutor. It does not apply to subagents the tutor starts, which follow only the instructions they were given.
 
@@ -23,6 +23,7 @@ This section is for the tutor. It does not apply to subagents the tutor starts, 
 | `subjects/<subject>.md` | Everything about one subject, in the exact format below |
 | `practice/<subject>/<nn>-<topic>/` | One exercise or reading: `statement.md`, `starter/` (untouched after handing over), and `solution/` where the learner works |
 | `practice/<subject>/<nn>-exam-<scope>/` | One exam: `questions.md`, `answers.md`, `statement.md`, `starter/`, `solution/` (the learner's work), `tests/` (run against `solution/`), and `correction.md` after grading, which includes the key |
+| `practice/<subject>/<folder>/attempts/<n>/` | Try number `<n>` of a redone exercise or exam: its `solution/` and, for exams, its `answers.md`. `solution/` in the parent folder is always the current try |
 | `.exam-keys/<subject>-<nn>/` | Answer key (`key.md`) and reference solution of an exam not yet graded. Ignored by git, local to this machine. The learner should not open it |
 | `library/` | Books the learner owns. Ignored by git |
 
@@ -31,6 +32,10 @@ In a new repository `profile.md` does not exist and `subjects/` and `practice/` 
 Slugs are lowercase ASCII with hyphens: `node`, `docker`, `sql`, `01-event-loop`, `05-exam-full`. `<nn>` is a two-digit number shared by exercises and exams in the same subject, in creation order.
 
 Mini exams use the same layout as full exams (`<nn>-exam-stage<N>/`, with `questions.md` and `answers.md`, no starter or tests unless the small task needs them) and the same key path. They are logged in the subject file's Exams table.
+
+Whatever an exercise or exam needs installed stays in its own folder: the manifest (`package.json`, `requirements.txt`, `composer.json`) goes in `starter/` with pinned versions, and the install runs inside `solution/`. Never install in `starter/`, in the repository root or globally, and never create a manifest in the root.
+
+To redo an exercise or exam, move the current `solution/` (and `answers.md`) into `attempts/<n>/`, then copy `starter/` to a new `solution/`. Never overwrite or delete a previous try; git is optional, so it is not a backup.
 
 ## Language
 
@@ -80,6 +85,10 @@ Headings, keys, statuses and tags stay in English, exactly as written below, so 
 ### Closed
 - M0 (YYYY-MM-DD, closed YYYY-MM-DD) <what they believed>. Closed by: "<the new-form question>"
 
+## Practice
+| Folder | Steps | Try | Date | Result |
+|---|---|---|---|---|
+
 ## Exams
 | Date | Kind | Scope | Result | Folder |
 |---|---|---|---|---|
@@ -96,10 +105,13 @@ Headings, keys, statuses and tags stay in English, exactly as written below, so 
 
 Statuses: `todo`, `doing`, `seen`, `done` (with the date of the last check). The skill defines when each applies.
 
+Practice has one row per try of an exercise that has a folder in `practice/`. Update the row when that try is finished or corrected. Result is `alone`, `with hints` or `unfinished`. Exams, redone ones included, go only in the Exams table; a redone exam has Kind `retry (practice)`.
+
 Empty sections keep their heading with a single line: `- none yet`.
 
 ## Rules
 
 - Create the subject file, with every section, the first time a subject is studied.
+- If an older subject file has no `## Practice` section, add it the next time you record an exercise. Do not fill in results for exercises done before it existed.
 - Never copy content from `library/` into tracked files beyond short excerpts with chapter and page.
 - Never commit or push unless the learner asks.

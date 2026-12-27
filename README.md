@@ -27,6 +27,10 @@ That's it. The tutor asks a few quick questions, checks your level briefly, buil
 | "Test me" | A short exam, or a full one with a challenge you solve without AI |
 | "I finished the exam" | A short chat about your solution, then a guided correction with other ways to solve it |
 | "Review my mistakes" | Quick questions on what you got wrong before |
+| "How does this work?" | A short explanation of the lessons, the sources and the exams |
+| "My progress" | How much of each stage of your path is done, and what comes next |
+| "My exercises" | A list of what you have done, with the result of each one |
+| "I want to redo exercise 3" | Starts from scratch, keeps your previous try and compares both at the end |
 | "I'm stopping for today" | Saves where you are |
 
 Progress is saved as you go, so you can just close the window.
@@ -36,6 +40,8 @@ Progress is saved as you go, so you can just close the window.
 - Every claim is checked against the **official documentation** first. It shows you the exact page and section so you can read it yourself. Then books, then the community.
 - It asks questions and gives you a hint before the answer. If you are new to the subject, it explains first. Too many questions, or too few? Just say so and it adjusts. If you are tired, it gets that too.
 - For every concept: the problem it solves, how it works, the alternatives, when not to use it, and how people use it today.
+- The amount of practice changes with you: where you get stuck, more exercises show up; where you are already solid, a single task can move you several steps ahead.
+- If an exercise needs a library, it is installed only in that exercise's folder, so your subjects never get in each other's way.
 - A step only counts as done when you can apply it on your own.
 - Exams are written and graded by a separate agent that never saw your lessons, so they measure what you can actually do. Your mistakes change how the next lessons are taught.
 

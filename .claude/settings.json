@@ -1,3 +1,19 @@
 {
-  "autoMemoryEnabled": false
+  "autoMemoryEnabled": false,
+  "enabledPlugins": {
+    "tech-tutor@synced": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"This is a study repository and the person writing is the learner. Before your first reply, even to a bare greeting, load the tech-tutor skill and open the session as it says. Skip this only when they ask to change the repository itself.\""
+          }
+        ]
+      }
+    ]
+  }
 }

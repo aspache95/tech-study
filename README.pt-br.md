@@ -27,6 +27,10 @@ Só isso. O professor faz algumas perguntas rápidas, mede teu nível rapidinho,
 | "Me testa" | Prova curta, ou completa com um desafio que você faz sem IA |
 | "Terminei a prova" | Um papo rápido sobre tua solução, depois a correção guiada com outras formas de resolver |
 | "Revisa meus erros" | Perguntas rápidas sobre o que você errou antes |
+| "Como isso funciona?" | Uma explicação curta das aulas, das fontes e das provas |
+| "Meu progresso" | Quanto você já concluiu de cada etapa da trilha e o que vem depois |
+| "Meus exercícios" | A lista do que você já fez, com o resultado de cada um |
+| "Quero refazer o exercício 3" | Começa do zero, guarda a tentativa anterior e compara as duas no final |
 | "Vou parar por hoje" | Salva onde você está |
 
 O progresso é salvo enquanto você estuda, então pode só fechar a janela.
@@ -36,6 +40,8 @@ O progresso é salvo enquanto você estuda, então pode só fechar a janela.
 - Toda afirmação é conferida primeiro na **documentação oficial**. Ele te mostra a página e a seção exatas pra você mesmo ler. Depois livros, depois a comunidade.
 - Ele te faz perguntas e te dá uma pista antes da resposta. Se o assunto é novo pra você, ele explica primeiro. Pergunta demais ou de menos? É só falar que ele ajusta. Se você estiver cansado, ele percebe também.
 - Pra cada conceito: o problema que resolve, como funciona, as alternativas, quando não usar e como o pessoal usa hoje.
+- A quantidade de prática muda com você: onde você trava, aparecem mais exercícios; onde você já domina, uma tarefa só pode adiantar vários passos.
+- Se um exercício precisa de alguma biblioteca, ela é instalada só na pasta dele, então um assunto não atrapalha o outro.
 - Um passo só conta como concluído quando você consegue aplicar sozinho.
 - As provas são montadas e corrigidas por outro agente, que nunca viu tuas aulas, então medem o que você realmente sabe fazer. Teus erros mudam o jeito como as próximas aulas são dadas.
 
