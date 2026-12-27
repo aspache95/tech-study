@@ -26,6 +26,7 @@ This section is for the tutor. It does not apply to subagents the tutor starts, 
 | `practice/<subject>/<folder>/attempts/<n>/` | Try number `<n>` of a redone exercise or exam: its `solution/` and, for exams, its `answers.md`. `solution/` in the parent folder is always the current try |
 | `.exam-keys/<subject>-<nn>/` | Answer key (`key.md`) and reference solution of an exam not yet graded. Ignored by git, local to this machine. The learner should not open it |
 | `library/` | Books the learner owns. Ignored by git |
+| `painel.html` | The learner's visual panel, described below. Never edit it for a learner and never write their data into it |
 
 In a new repository `profile.md` does not exist and `subjects/` and `practice/` are empty. That is normal, not an error: list the files first and read only the ones that are there.
 
@@ -36,6 +37,14 @@ Mini exams use the same layout as full exams (`<nn>-exam-stage<N>/`, with `quest
 Whatever an exercise or exam needs installed stays in its own folder: the manifest (`package.json`, `requirements.txt`, `composer.json`) goes in `starter/` with pinned versions, and the install runs inside `solution/`. Never install in `starter/`, in the repository root or globally, and never create a manifest in the root.
 
 To redo an exercise or exam, move the current `solution/` (and `answers.md`) into `attempts/<n>/`, then copy `starter/` to a new `solution/`. Never overwrite or delete a previous try; git is optional, so it is not a backup.
+
+## Panel
+
+`painel.html` is a page that reads this folder and shows it: the path, the open question, mistakes, journal and sources. It never writes files or uses the network. What the learner writes there is copied by a button and pasted in the chat.
+
+- **To open it:** the learner double-clicks `painel.html`. When they ask you to open it, run `xdg-open painel.html` (Linux), `open painel.html` (macOS), `start painel.html` (Windows) or `explorer.exe painel.html` (WSL). `explorer.exe` returns an error code even when it works. Chrome or Edge is the tested choice.
+- **On the page:** click "Escolher a pasta" and pick this repository's main folder. To see new progress, click "Atualizar" or "Reabrir a pasta", whichever is showing.
+- Its interface is in Portuguese for now. Tell the learner so if they study in another language.
 
 ## Language
 

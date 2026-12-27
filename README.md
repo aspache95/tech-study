@@ -18,6 +18,24 @@ Learn any technology with an AI tutor that teaches from the official docs, asks 
 
 That's it. The tutor asks a few quick questions, checks your level briefly, builds your learning path and starts the first lesson, in the language you choose. Claude Code may ask your permission before creating files or running commands: that is normal, just allow it. File changes also show up on screen as the tutor saves your progress: you can ignore them and read the message at the end.
 
+## Your panel
+
+The tutor comes with a visual panel: `painel.html`. It reads your study files and shows everything on one screen. Its interface is in Portuguese for now.
+
+![The tech-study panel: the path as a 3D staircase, with the tutor's question beside it](.github/painel.webp)
+
+1. Double-click `painel.html`, or ask the tutor: "open the panel". Use Chrome or Edge.
+2. Click **Escolher a pasta** (choose the folder) and pick the main folder of the repository.
+
+If you have not studied anything yet, it starts by asking what you want to learn. After that:
+
+- **Escada** (staircase): each step of your path is a stair that gains color when you learn it and fades when you have not reviewed it for a while.
+- **Trilha** (path): every stage. Click a step to see what happened in it, answer the tutor's question and run its code, if it is JavaScript.
+- **Treinar** (practice): up to five questions, from what confused you before and what has gone longest without a review.
+- **Procurar** (search): finds any word in your steps, mistakes, journal and sources.
+
+The panel only reads: nothing leaves your computer, and it works offline. What you write there, you copy with a button and paste into Claude Code. To see new progress, click **Atualizar** or **Reabrir a pasta**.
+
 ## What to say
 
 | You say | What happens |
@@ -28,6 +46,7 @@ That's it. The tutor asks a few quick questions, checks your level briefly, buil
 | "I finished the exam" | A short chat about your solution, then a guided correction with other ways to solve it |
 | "Review my mistakes" | Quick questions on what you got wrong before |
 | "How does this work?" | A short explanation of the lessons, the sources and the exams |
+| "Open the panel" | Opens the visual page with your path in the browser |
 | "My progress" | How much of each stage of your path is done, and what comes next |
 | "My exercises" | A list of what you have done, with the result of each one |
 | "I want to redo exercise 3" | Starts from scratch, keeps your previous try and compares both at the end |
@@ -60,6 +79,7 @@ Drop PDFs of books you own into `library/`. The tutor reads them and cites chapt
 |---|---|
 | `.claude/skills/tech-tutor/` | The tutor. Edit it to change how it teaches |
 | `CLAUDE.md` | Where your data lives, and its format |
+| `painel.html` | Your visual panel, opened in the browser |
 | `profile.md` | You. Created on your first conversation |
 | `subjects/` | One file per subject: level, path, mistakes, sources, journal |
 | `practice/` | Exercises and exams |

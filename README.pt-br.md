@@ -18,6 +18,24 @@ Aprenda qualquer tecnologia com um professor de IA que ensina a partir da docume
 
 Só isso. O professor faz algumas perguntas rápidas, mede teu nível rapidinho, monta tua trilha e já começa a primeira aula, no idioma que você escolher. O Claude Code pode pedir permissão antes de criar arquivos ou rodar comandos: é normal, é só permitir. As mudanças nos arquivos também aparecem na tela enquanto o professor salva teu progresso: pode ignorar e ler a mensagem no final.
 
+## Teu painel
+
+Junto com o professor vem um painel visual: `painel.html`. Ele lê os arquivos do teu estudo e mostra tudo numa tela só.
+
+![Painel do tech-study: a trilha como uma escada em 3D, com a pergunta do professor ao lado](.github/painel.webp)
+
+1. Dá dois cliques em `painel.html`, ou pede pro professor: "abre o painel". Usa o Chrome ou o Edge.
+2. Clica em **Escolher a pasta** e escolhe a pasta principal do repositório.
+
+Se você ainda não estudou nada, ele começa perguntando o que você quer aprender. Depois:
+
+- **Escada:** cada passo da trilha é um degrau, que ganha cor quando você aprende e desbota quando faz tempo que você não revisa.
+- **Trilha:** todas as etapas. Clica num passo pra ver o que aconteceu nele, responder a pergunta do professor e rodar o código dela, se for JavaScript.
+- **Treinar:** até cinco perguntas, com o que já te confundiu e o que está há mais tempo sem revisão.
+- **Procurar:** acha qualquer palavra nos passos, erros, diário e fontes.
+
+O painel só lê: nada sai do teu computador e ele funciona sem internet. O que você escreve lá, você copia com um botão e cola no Claude Code. Pra ver o progresso novo, clica em **Atualizar** ou **Reabrir a pasta**.
+
 ## O que falar
 
 | Você fala | O que acontece |
@@ -28,6 +46,7 @@ Só isso. O professor faz algumas perguntas rápidas, mede teu nível rapidinho,
 | "Terminei a prova" | Um papo rápido sobre tua solução, depois a correção guiada com outras formas de resolver |
 | "Revisa meus erros" | Perguntas rápidas sobre o que você errou antes |
 | "Como isso funciona?" | Uma explicação curta das aulas, das fontes e das provas |
+| "Abre o painel" | Abre a página visual com tua trilha no navegador |
 | "Meu progresso" | Quanto você já concluiu de cada etapa da trilha e o que vem depois |
 | "Meus exercícios" | A lista do que você já fez, com o resultado de cada um |
 | "Quero refazer o exercício 3" | Começa do zero, guarda a tentativa anterior e compara as duas no final |
@@ -60,6 +79,7 @@ Coloca os PDFs dos livros que você tem em `library/`. O professor lê e cita ca
 |---|---|
 | `.claude/skills/tech-tutor/` | O professor. Edita aqui pra mudar como ele ensina |
 | `CLAUDE.md` | Onde ficam teus dados, e o formato deles |
+| `painel.html` | Teu painel visual, que abre no navegador |
 | `profile.md` | Você. Criado na primeira conversa |
 | `subjects/` | Um arquivo por assunto: nível, trilha, erros, fontes, diário |
 | `practice/` | Exercícios e provas |
