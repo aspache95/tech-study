@@ -1,0 +1,37 @@
+/* Só na versão local: a aula, com a conversa de um lado e a escada do outro. */
+#start { display: none; }
+.lesson { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; height: calc(100svh - 112px); min-height: 420px; }
+#panel:has(.lesson) { padding-bottom: 0; }
+.lesson.alone { grid-template-columns: minmax(0, 900px); justify-content: center; }
+.talk { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+.flow { position: relative; overflow-y: auto; overscroll-behavior: contain; padding: .4rem .6rem 1.4rem 5px; margin-left: -5px; display: flex; flex-direction: column; gap: 1rem; scrollbar-width: thin; scrollbar-color: var(--dash) transparent; mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 18px), transparent); }
+.flow > :first-child { margin-top: auto; }
+.msg { max-width: 92%; border-radius: 24px; padding: 1.1rem 1.35rem; min-width: 0; }
+.msg.tutor { align-self: flex-start; background: var(--card); box-shadow: var(--lift); border-bottom-left-radius: 8px; }
+.msg.aluno { align-self: flex-end; background: var(--inv); color: #fff; border-bottom-right-radius: 8px; white-space: pre-wrap; max-width: 80%; }
+.msg.aside { background: none; box-shadow: none; padding: 0 .3rem; color: var(--soft); font-size: .95rem; }
+.md { display: grid; gap: .8rem; } .md > * { min-width: 0; } .md h3 { font-size: 1.14rem; } .md ul, .md ol { display: grid; gap: .35rem; padding-left: 1.4rem; } .md ul { list-style: disc; } .md ol { list-style: decimal; } .md li > ul, .md li > ol { margin-top: .35rem; }
+.md :not(pre) > code { background: var(--tint); border-radius: 6px; padding: .08em .35em; } .md blockquote { margin: 0; padding: .6rem 1rem; background: var(--wash); border-radius: 14px; } .md hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: .2rem 0; }
+.md .wide { overflow-x: auto; } .md table { border-collapse: collapse; } .md th, .md td { text-align: left; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.busy { align-self: flex-start; display: flex; align-items: center; gap: .7rem; font-weight: 580; color: var(--soft); padding: .2rem .3rem; } .busy i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ffb0a6, var(--coral) 60%); animation: hop .62s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
+@keyframes hop { from { transform: translateY(5px) scaleY(.86); } to { transform: translateY(-6px); } }
+.allow { align-self: stretch; background: var(--card); border-radius: 24px; padding: 1.2rem 1.35rem; box-shadow: 0 0 0 3px var(--sun), var(--lift); display: grid; gap: .7rem; } .allow pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow-y: auto; }
+.tell { align-self: stretch; background: var(--warn); border-radius: 18px; padding: .9rem 1.2rem; display: grid; gap: .5rem; }
+.pen { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: .6rem .6rem .6rem 1.2rem; display: flex; align-items: flex-end; gap: .7rem; } .pen:focus-within { box-shadow: 0 0 0 3px var(--focus), var(--lift); }
+.pen textarea { flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: .7rem 0; min-height: 48px; max-height: 38svh; resize: none; line-height: 1.5; }
+.clip { flex: none; display: grid; place-items: center; width: 44px; height: 48px; margin: 0 -.3rem 0 -.6rem; background: none; border: 0; border-radius: 13px; color: var(--soft); } @media (hover: hover) { .clip:hover { background: var(--tint); color: var(--ink); } }
+.tell.good { background: var(--good); }
+.shelf { display: grid; gap: 1rem; } .shelf li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 2rem; padding: 1.1rem 1.5rem; }
+.nobook { display: grid; justify-items: center; text-align: center; gap: .9rem; padding: 2.4rem 1.5rem; border: 2px dashed var(--dash); box-shadow: none; background: var(--veil); } .nobook .obj { width: 190px; }
+.veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--cover); text-align: center; font-size: 1.5rem; font-weight: 700; pointer-events: none; } .veil .obj { width: 260px; margin: auto; }
+.pen .go { min-width: 104px; }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; padding: .3rem .4rem 0; font-size: .92rem; align-items: center; } .under p { color: var(--soft); } .under .acts { gap: 0 1.2rem; } .under .plain { font-size: .92rem; }
+.lesson .scene { grid-column: auto; grid-row: auto; min-height: 0; } .lesson .empty { align-self: center; justify-self: center; }
+.fall { position: absolute; left: 50%; translate: -50% 0; bottom: 118px; z-index: 2; background: var(--inv); color: #fff; border: 0; border-radius: 99px; min-height: 40px; padding: .3rem 1.1rem; font-weight: 600; }
+.gate { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 1.2rem; max-width: 640px; margin: auto; padding: 2rem; } .gate h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); }
+@media (max-width: 1080px) { .lesson { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 1rem; } }
+@media (max-width: 860px) { .tabs button:nth-child(6) { display: none; } .tabs { grid-template-columns: repeat(5, 1fr) !important; } .lesson { grid-template-columns: minmax(0, 1fr); height: calc(100svh - 176px); } .lesson .scene { display: none; } #panel:has(.lesson) { padding-bottom: 96px; } .msg { max-width: 96%; } }
+/* na aula o aviso fica no topo, para não cobrir o campo de mensagem */
+body:has(.lesson) #toast { bottom: auto; top: 6rem; }
+.setup ol { margin: .6rem 0; padding-left: 1.3rem; display: grid; gap: .7rem; list-style: decimal; } .setup pre { margin: .5rem 0 .7rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.setup .wait { display: flex; align-items: center; gap: .6rem; font-weight: 600; } .setup .wait i { width: 10px; height: 10px; border-radius: 50%; background: var(--focus); animation: espera 1.4s ease-in-out infinite; } @keyframes espera { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .setup .wait i { animation: none; } }

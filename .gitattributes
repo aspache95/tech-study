@@ -1,0 +1,5 @@
+# O Windows só entende o .cmd com fim de linha dele; Mac e Linux, o contrário.
+*.cmd -text
+*.sh text eol=lf
+*.command text eol=lf
+*.mjs text eol=lf

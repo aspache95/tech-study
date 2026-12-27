@@ -4,37 +4,54 @@
 
 Learn any technology with an AI tutor that teaches from the official docs, asks you questions, corrects you, tests you, and raises your level over time.
 
-## What you need
-
-- [Claude Code](https://code.claude.com) (terminal, VS Code or the desktop app). Other agents that read markdown can follow `AGENTS.md`.
-- Git is optional. Without it, download this repository as a ZIP and open the folder.
-- To read PDFs (your books and some official references), install `poppler`: `sudo apt update && sudo apt install poppler-utils` on Ubuntu or WSL, `brew install poppler` on macOS.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/painel-escuro.webp">
+  <img src=".github/painel.webp" alt="The tech-study panel: the conversation with the tutor on one side and the path as a 3D staircase on the other">
+</picture>
 
 ## Start here
 
-1. Click **Use this template** > **Create a new repository**, and set it to **Private**: your profile and progress live here. (Or download the ZIP.)
-2. Open the folder in Claude Code. To check the tutor is there, type `/` and look for `tech-tutor`.
-3. Say what you want to learn.
+1. **Install Claude Code and sign in.** In VS Code, it is the [Claude Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code). In the terminal, follow the [install guide](https://code.claude.com/docs/en/quickstart). Lessons use your own account, which needs access to Claude Code (the free plan does not have it).
+2. **[Download tech-study](https://github.com/aspache95/tech-study/archive/refs/heads/main.zip)**, extract the ZIP and open the folder: in VS Code, **File** > **Open Folder**; in the terminal, go into the folder and run `claude`. If you are asked whether you trust the folder, confirm.
+3. **Say "hi" to Claude.**
 
-That's it. The tutor asks a few quick questions, checks your level briefly, builds your learning path and starts the first lesson, in the language you choose. Claude Code may ask your permission before creating files or running commands: that is normal, just allow it. File changes also show up on screen as the tutor saves your progress: you can ignore them and read the message at the end.
+From there the tutor guides you, in the language you choose. It explains how everything works, asks whether it can open the panel and, if something needs installing, says what it is and why before asking your permission. The panel opens in your browser, on your computer only, and the lesson continues there. The panel's own buttons and messages are in Portuguese for now.
+
+**Next time**, use the shortcut the panel offers to create on your desktop, or say "open the panel". If you would rather stay in the VS Code or terminal conversation, that works too: it is the same tutor and the same study.
+
+<details>
+<summary><b>Want to open it without Claude, or something went wrong?</b></summary>
+
+Double-click `Abrir painel.cmd` (Windows) or `Abrir painel.command` (Mac). On Linux, run `sh abrir-painel.sh`.
+
+Systems are often wary of files downloaded from the internet. The files that open the panel are short, and you can read them in a text editor first.
+
+- **Windows, "Windows protected your PC":** click **More info**, then **Run anyway**.
+- **Windows, it asks you to extract the folder:** you opened it from inside the ZIP. Right-click the ZIP, choose **Extract All** and open it from the extracted folder.
+- **Mac, it says the file cannot be verified:** open **System Settings** > **Privacy & Security**, scroll down and click **Open Anyway**.
+- **Node is missing:** it is the free program that runs the panel on your computer. Ask the tutor to install it, or get it at [nodejs.org](https://nodejs.org/en/download).
+- **The browser shows a page full of text:** the file was opened by the browser. Open it from the folder, in File Explorer.
+- **None of that worked:** open Claude Code in this folder and say what happened. The tutor helps you.
+
+</details>
 
 ## Your panel
 
-The tutor comes with a visual panel: `painel.html`. It reads your study files and shows everything on one screen. Its interface is in Portuguese for now.
-
-![The tech-study panel: the path as a 3D staircase, with the tutor's question beside it](.github/painel.webp)
-
-1. Double-click `painel.html`, or ask the tutor: "open the panel". Use Chrome or Edge.
-2. Click **Escolher a pasta** (choose the folder) and pick the main folder of the repository.
-
-If you have not studied anything yet, it starts by asking what you want to learn. After that:
-
-- **Escada** (staircase): each step of your path is a stair that gains color when you learn it and fades when you have not reviewed it for a while.
+- **Aula** (lesson): the conversation with the tutor, with your staircase beside it.
+- **Escada** (staircase): each step is a stair that gains color when you learn it and fades when you have not reviewed it for a while.
 - **Trilha** (path): every stage. Click a step to see what happened in it, answer the tutor's question and run its code, if it is JavaScript.
 - **Treinar** (practice): up to five questions, from what confused you before and what has gone longest without a review.
 - **Procurar** (search): finds any word in your steps, mistakes, journal and sources.
+- **Livros** (books): your PDFs. You can also use the paper clip beside the message box or drag the file onto the page.
 
-The panel only reads: nothing leaves your computer, and it works offline. What you write there, you copy with a button and paste into Claude Code. To see new progress, click **Atualizar** or **Reabrir a pasta**.
+The sun or moon at the top switches between light and dark. The first time, it follows your computer.
+
+**Good to know:**
+
+- **The panel and the terminal are the same study.** What you do in one shows up in the other. You just cannot talk through both at once in the same conversation: the panel tells you. To move to the terminal, click **Continuar no terminal** and paste the command. For VS Code, open Claude there and say "continue where I stopped".
+- **The tutor saves on its own only in your notebook** (`profile.md`, `subjects/`, `practice/` and the exam answer keys). To run commands, open pages or change any other file, it asks.
+- **Only your computer can reach the panel.** It uses a new key each time it starts and turns itself off about 15 minutes after you close the page. The conversation goes through your Claude account, as in the terminal.
+- **Without Node you can look, but not talk:** open `painel.html` in Chrome or Edge and choose this folder.
 
 ## What to say
 
@@ -66,12 +83,29 @@ Progress is saved as you go, so you can just close the window.
 
 ## Your books
 
-Drop PDFs of books you own into `library/`. The tutor reads them and cites chapter and page. That folder is ignored by git.
+Save PDFs of books you own through the panel's **Livros** tab, or put them straight into `library/`. The tutor reads them and cites chapter and page. That folder is ignored by git.
+
+For it to read PDFs, install `poppler`: `sudo apt update && sudo apt install poppler-utils` on Ubuntu or WSL, `brew install poppler` on macOS.
+
+## Keep a copy on GitHub (optional)
+
+Instead of the ZIP, click **Use this template** > **Create a new repository** and set it to **Private**: your profile and progress live there. Then clone it to your computer.
+
+## Updating
+
+Copies you already downloaded do not update themselves. If you have a pending exam, finish it first. Then:
+
+1. Download the new ZIP and extract it into **another folder**, leaving the old one alone.
+2. Copy from the old folder to the new one: `profile.md`, `subjects`, `practice` and `library`. Those are your studies.
+3. Open the panel from the new folder and check that your path is there. Only then delete the old one.
+
+The old conversation does not come along, but the tutor picks up where you stopped, because that is saved in your studies.
 
 ## Good to know
 
 - Exam answer keys stay in `.exam-keys/` until grading. It is ignored by git, so it exists only on your machine, and the exam only means something if you don't peek.
 - Separate exam agents need subagent support, which Claude Code has. Where it's missing, the tutor tells you the exam is a self-check.
+- Talking in the panel works only with Claude Code. Other agents that read markdown can follow `AGENTS.md` from the terminal, but that has not been tested.
 
 ## What's inside
 
@@ -79,7 +113,8 @@ Drop PDFs of books you own into `library/`. The tutor reads them and cites chapt
 |---|---|
 | `.claude/skills/tech-tutor/` | The tutor. Edit it to change how it teaches |
 | `CLAUDE.md` | Where your data lives, and its format |
-| `painel.html` | Your visual panel, opened in the browser |
+| `Abrir painel.cmd`, `Abrir painel.command`, `abrir-painel.sh` | Open the panel on Windows, Mac and Linux |
+| `painel.html`, `painel-local/` | The panel, and what connects it to the tutor |
 | `profile.md` | You. Created on your first conversation |
 | `subjects/` | One file per subject: level, path, mistakes, sources, journal |
 | `practice/` | Exercises and exams |

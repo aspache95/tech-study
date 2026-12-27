@@ -26,6 +26,7 @@ This section is for the tutor. It does not apply to subagents the tutor starts, 
 | `practice/<subject>/<folder>/attempts/<n>/` | Try number `<n>` of a redone exercise or exam: its `solution/` and, for exams, its `answers.md`. `solution/` in the parent folder is always the current try |
 | `.exam-keys/<subject>-<nn>/` | Answer key (`key.md`) and reference solution of an exam not yet graded. Ignored by git, local to this machine. The learner should not open it |
 | `library/` | Books the learner owns. Ignored by git |
+| `painel-local/` | The local server that connects the panel to the tutor |
 | `painel.html` | The learner's visual panel, described below. Never edit it for a learner and never write their data into it |
 
 In a new repository `profile.md` does not exist and `subjects/` and `practice/` are empty. That is normal, not an error: list the files first and read only the ones that are there.
@@ -40,10 +41,21 @@ To redo an exercise or exam, move the current `solution/` (and `answers.md`) int
 
 ## Panel
 
-`painel.html` is a page that reads this folder and shows it: the path, the open question, mistakes, journal and sources. It never writes files or uses the network. What the learner writes there is copied by a button and pasted in the chat.
+`painel.html` is a page that reads this folder and shows it: the path, the open question, mistakes, journal and sources. The page never writes files; only the tutor does. Opened by its shortcut, it also has the lesson itself: the learner talks to the tutor there, and it is the same conversation and the same files as the terminal.
 
-- **To open it:** the learner double-clicks `painel.html`. When they ask you to open it, run `xdg-open painel.html` (Linux), `open painel.html` (macOS), `start painel.html` (Windows) or `explorer.exe painel.html` (WSL). `explorer.exe` returns an error code even when it works. Chrome or Edge is the tested choice.
-- **On the page:** click "Escolher a pasta" and pick this repository's main folder. To see new progress, click "Atualizar" or "Reabrir a pasta", whichever is showing.
+- **To open it**, when they ask or accept your offer, run the opener from this folder: `sh abrir-painel.sh` on Linux, macOS and WSL, or `cmd /c "Abrir painel.cmd"` on Windows (`cmd //c` in Git Bash). It works the same from the terminal and from the VS Code extension: it finds what it needs, including what VS Code already carries inside, starts in the background, opens the browser and returns. The page opens ready, with no folder to pick, and updates by itself. Tell them the conversation continues there.
+- **If something is missing**, the opener says what. Guide them through it yourself, one item at a time: say in plain words what it is, why the panel needs it and where it comes from, then ask. Install only after they agree, check that it worked, and run the opener again. Never send them off to install it alone unless they prefer that or it needs their password.
+
+  | Missing | What to tell them | How to install |
+  |---|---|---|
+  | Node 20 or newer | A free program that runs the panel on their own computer (localhost), so the page can talk to the tutor without any site in between | Windows: `winget install OpenJS.NodeJS.LTS`. macOS: `brew install node`, or the installer from nodejs.org without Homebrew. Linux and WSL: nvm, which needs no password |
+  | Claude Code command | Only if the page says it is missing: it is what the panel uses to call the tutor, with their own account | The page shows the official command |
+  | `poppler` | Only when they add a PDF book: it lets the tutor read its pages | Linux and WSL: `sudo apt install poppler-utils`, which they run because it asks for their password. macOS: `brew install poppler` |
+
+- **By themselves, later:** the panel offers to create a desktop shortcut the first time. Without it, they double-click `Abrir painel.cmd` (Windows) or `Abrir painel.command` (macOS), or run `sh abrir-painel.sh` (Linux).
+- **Books:** the panel's Livros tab, the attach button and dragging a PDF onto the page all save it in `library/`.
+- **If they do not want Node:** double-click `painel.html`, click "Escolher a pasta" and pick this repository's main folder. It is read-only there: answers are copied by a button and pasted in the chat.
+- **Never change `painel-local/` for a learner**, and never answer or approve a permission request that belongs to the panel.
 - Its interface is in Portuguese for now. Tell the learner so if they study in another language.
 
 ## Language
