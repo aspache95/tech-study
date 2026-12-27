@@ -588,7 +588,7 @@ $('tema').onclick = () => {
 
 /* ---------- Copiar para o tutor ---------- */
 
-/* Preenchido só quando a página vem do servidor local (painel-local/): aí as falas vão direto ao tutor. */
+/* Preenchido só quando a página vem do servidor local (painel/): aí as falas vão direto ao tutor. */
 let local = null;
 const word = l => !local ? l : l.replace(/^Copiar pedido para o tutor/, 'Pedir ao tutor').replace(/^Copiar pedido de /, 'Pedir ').replace(/^Copiar pedido para /, 'Pedir para ').replace(/^Copiar /, 'Enviar ');
 

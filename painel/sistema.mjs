@@ -48,8 +48,8 @@ function powershell(script) {
 export async function criarAtalho(raiz) {
   const area = process.env.PAINEL_AREA; // só para testes
   if (WIN || WSL) {
-    const icone = fs.readFileSync(path.join(raiz, 'painel-local', 'icone.ico')).toString('base64');
-    const [alvo, args] = WIN ? [aspas(path.join(raiz, 'Abrir painel.cmd')), "''"] : ["(Join-Path $env:SystemRoot 'System32\\wsl.exe')", aspas(`-d "${process.env.WSL_DISTRO_NAME}" --cd "${raiz}" -e sh ./abrir-painel.sh`)];
+    const icone = fs.readFileSync(path.join(raiz, 'painel', 'icone.ico')).toString('base64');
+    const [alvo, args] = WIN ? [aspas(path.join(raiz, 'painel', 'abrir.cmd')), "''"] : ["(Join-Path $env:SystemRoot 'System32\\wsl.exe')", aspas(`-d "${process.env.WSL_DISTRO_NAME}" --cd "${raiz}" -e sh painel/abrir.sh`)];
     return powershell(`$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'
 $area=${area ? aspas(area) : "[Environment]::GetFolderPath('Desktop')"}; $alvo=${alvo}; $arg=${args}
 $guarda=Join-Path $env:LOCALAPPDATA 'tech-study'; New-Item -ItemType Directory -Force $guarda | Out-Null; $ico=Join-Path $guarda 'icone.ico'; [IO.File]::WriteAllBytes($ico,[Convert]::FromBase64String('${icone}'))
@@ -57,7 +57,7 @@ $w=New-Object -ComObject WScript.Shell
 for($i=1;;$i++){ $f=Join-Path $area ('Tech Study'+$(if($i -gt 1){" $i"})+'.lnk'); if(-not (Test-Path -LiteralPath $f)){break}; $v=$w.CreateShortcut($f); if($v.TargetPath -eq $alvo -and $v.Arguments -eq $arg){break} }
 $s=$w.CreateShortcut($f); $s.TargetPath=$alvo; $s.Arguments=$arg; $s.IconLocation="$ico,0"; $s.WindowStyle=7; $s.Description='Abre o painel do Tech Study'; $s.Save()`);
   }
-  const sh = path.join(raiz, 'abrir-painel.sh');
+  const sh = path.join(raiz, 'painel', 'abrir.sh');
   if (SISTEMA === 'mac') { const t = `#!/bin/sh\nexec sh '${sh.replace(/'/g, `'\\''`)}'\n`, f = livre(area || path.join(CASA, 'Desktop'), '.command', t); fs.writeFileSync(f, t, { mode: 0o755 }); return; }
   const pasta = area || path.join(process.env.XDG_DATA_HOME || path.join(CASA, '.local', 'share'), 'applications'); fs.mkdirSync(pasta, { recursive: true });
   const t = `[Desktop Entry]\nType=Application\nName=Tech Study\nComment=Abre o painel do Tech Study\nExec=sh "${sh.replace(/["`$\\]/g, '\\\\$&').replace(/%/g, '%%')}"\nIcon=accessories-dictionary\nTerminal=false\nCategories=Education;\n`;

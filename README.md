@@ -22,7 +22,7 @@ From there the tutor guides you, in the language you choose. It explains how eve
 <details>
 <summary><b>Want to open it without Claude, or something went wrong?</b></summary>
 
-Double-click `Abrir painel.cmd` (Windows) or `Abrir painel.command` (Mac). On Linux, run `sh abrir-painel.sh`.
+Double-click `painel/abrir.cmd` (Windows) or `painel/abrir.command` (Mac). On Linux, run `sh painel/abrir.sh`.
 
 Systems are often wary of files downloaded from the internet. The files that open the panel are short, and you can read them in a text editor first.
 
@@ -51,7 +51,7 @@ The sun or moon at the top switches between light and dark. The first time, it f
 - **The panel and the terminal are the same study.** What you do in one shows up in the other. You just cannot talk through both at once in the same conversation: the panel tells you. To move to the terminal, click **Continuar no terminal** and paste the command. For VS Code, open Claude there and say "continue where I stopped".
 - **The tutor saves on its own only in your notebook** (`profile.md`, `subjects/`, `practice/` and the exam answer keys). To run commands, open pages or change any other file, it asks.
 - **Only your computer can reach the panel.** It uses a new key each time it starts and turns itself off about 15 minutes after you close the page. The conversation goes through your Claude account, as in the terminal.
-- **Without Node you can look, but not talk:** open `painel.html` in Chrome or Edge and choose this folder.
+- **Without Node you can look, but not talk:** open `painel/painel.html` in Chrome or Edge and choose this folder.
 
 ## What to say
 
@@ -113,8 +113,7 @@ The old conversation does not come along, but the tutor picks up where you stopp
 |---|---|
 | `.claude/skills/tech-tutor/` | The tutor. Edit it to change how it teaches |
 | `CLAUDE.md` | Where your data lives, and its format |
-| `Abrir painel.cmd`, `Abrir painel.command`, `abrir-painel.sh` | Open the panel on Windows, Mac and Linux |
-| `painel.html`, `painel-local/` | The panel, and what connects it to the tutor |
+| `painel/` | The panel and the files that open it |
 | `profile.md` | You. Created on your first conversation |
 | `subjects/` | One file per subject: level, path, mistakes, sources, journal |
 | `practice/` | Exercises and exams |

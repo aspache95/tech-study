@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Liga o painel ao tutor. Uso: node painel-local/servidor.mjs
+// Liga o painel ao tutor. Uso: node painel/servidor.mjs
 // Sem dependências: só o Node e o Claude Code já instalado e logado.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -227,7 +227,7 @@ function servir() {
 
   /* ----- HTTP: só este computador, só com a chave ----- */
   const pagina = () => {
-    const le = n => fs.readFileSync(path.join(AQUI, n), 'utf8'), html = fs.readFileSync(path.join(RAIZ, 'painel.html'), 'utf8'), fim = html.lastIndexOf('</body>');
+    const le = n => fs.readFileSync(path.join(AQUI, n), 'utf8'), html = fs.readFileSync(path.join(AQUI, 'painel.html'), 'utf8'), fim = html.lastIndexOf('</body>');
     return html.slice(0, fim).replace("default-src 'none';", "default-src 'none'; connect-src 'self';") + `<style>${le('aula.css')}</style>\n<script>${le('aula.js')}</script>\n` + html.slice(fim);
   };
   const igual = k => typeof k === 'string' && k.length === chave.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(chave));

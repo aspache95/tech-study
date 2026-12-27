@@ -22,7 +22,7 @@ Daí pra frente o professor te guia. Ele explica como tudo funciona, pergunta se
 <details>
 <summary><b>Quer abrir sem passar pelo Claude, ou algo deu errado?</b></summary>
 
-Dá dois cliques em `Abrir painel.cmd` (Windows) ou `Abrir painel.command` (Mac). No Linux, roda `sh abrir-painel.sh`.
+Dá dois cliques em `painel/abrir.cmd` (Windows) ou `painel/abrir.command` (Mac). No Linux, roda `sh painel/abrir.sh`.
 
 O sistema costuma desconfiar de arquivos baixados da internet. Os arquivos de abrir são curtos e dá pra ler tudo num editor de texto antes.
 
@@ -51,7 +51,7 @@ O sol ou a lua, no topo, troca entre claro e escuro. Na primeira vez ele segue o
 - **Painel e terminal são o mesmo estudo.** O que você faz em um aparece no outro. Só não dá pra falar pelos dois ao mesmo tempo na mesma conversa: o painel avisa. Pra passar pro terminal, clica em **Continuar no terminal** e cola o comando. Pro VS Code, abre o Claude lá e fala "continua de onde parei".
 - **O professor grava sozinho só no teu caderno** (`profile.md`, `subjects/`, `practice/` e o gabarito das provas). Pra rodar comandos, abrir páginas ou mexer em outro arquivo, ele pede.
 - **Só o teu computador acessa o painel.** Ele usa uma chave nova cada vez que liga e desliga sozinho uns 15 minutos depois de você fechar a página. A conversa passa pela tua conta do Claude, como no terminal.
-- **Sem o Node dá pra ver, mas não conversar:** abre `painel.html` no Chrome ou no Edge e escolhe esta pasta.
+- **Sem o Node dá pra ver, mas não conversar:** abre `painel/painel.html` no Chrome ou no Edge e escolhe esta pasta.
 
 ## O que falar
 
@@ -113,8 +113,7 @@ A conversa antiga não vai junto, mas o professor continua de onde você parou, 
 |---|---|
 | `.claude/skills/tech-tutor/` | O professor. Edita aqui pra mudar como ele ensina |
 | `CLAUDE.md` | Onde ficam teus dados, e o formato deles |
-| `Abrir painel.cmd`, `Abrir painel.command`, `abrir-painel.sh` | Abrem o painel no Windows, no Mac e no Linux |
-| `painel.html`, `painel-local/` | O painel e o que liga ele ao professor |
+| `painel/` | O painel e os arquivos que abrem ele |
 | `profile.md` | Você. Criado na primeira conversa |
 | `subjects/` | Um arquivo por assunto: nível, trilha, erros, fontes, diário |
 | `practice/` | Exercícios e provas |

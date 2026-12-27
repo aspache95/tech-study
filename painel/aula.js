@@ -1,5 +1,5 @@
 'use strict';
-/* Versão local do painel: conversa com o tutor pelo servidor em painel-local/servidor.mjs. */
+/* Versão local do painel: conversa com o tutor pelo servidor em painel/servidor.mjs. */
 {
   const KEY = 'painel-chave', hash = new URLSearchParams(location.hash.slice(1)), given = hash.get('chave');
   let here = hash.has('aqui');
